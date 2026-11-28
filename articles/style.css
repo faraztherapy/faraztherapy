@@ -32,6 +32,9 @@ h1,h2,h3{line-height:1.6;margin:0}
 .article h1{font-size:27px;font-weight:900;color:var(--navy);margin:14px 0 8px}
 .meta{color:var(--muted);font-size:13.5px;margin-bottom:8px}
 .lede{font-size:18px;font-weight:700;color:var(--navy2);border-inline-start:4px solid var(--gold);padding-inline-start:14px;margin:18px 0 6px}
+.cluster-note{font-size:14px;color:var(--muted);margin:2px 0 0}
+.cluster-note a{color:var(--navy);font-weight:800;text-decoration:none}
+.cluster-note a:hover{color:var(--gold)}
 .article h2{font-size:21px;font-weight:900;color:var(--navy);margin:30px 0 10px;border-bottom:2px solid var(--gold-soft);padding-bottom:8px}
 .article h3{font-size:18px;font-weight:800;color:var(--navy2);margin:22px 0 8px}
 .article p{margin:0 0 14px}
