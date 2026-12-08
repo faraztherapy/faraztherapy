@@ -33,6 +33,26 @@
 .f-err{display:none;color:#b3261e;background:#fdecea;border:1px solid #f5c6c0;border-radius:10px;padding:10px 12px;margin-bottom:14px;font-size:14px;font-weight:700}
 .f-note{font-size:13.5px;color:#667085;text-align:center;margin-top:12px;line-height:1.9}
 .f-ok{display:none;color:#1e7a34;background:#e9f7ee;border:1px solid #bfe6c9;border-radius:10px;padding:10px 12px;margin-bottom:14px;font-size:14px;font-weight:700}
+
+/* consultation choices + send buttons (2026-12-08) */
+.consult-choices{margin-top:12px;display:grid;gap:8px}
+.consult-choices[hidden]{display:none}
+.choice-btn{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:#fff;font-weight:800;font-size:16px;padding:10px 14px;border-radius:16px;text-decoration:none}
+.choice-btn img{width:36px;height:36px;border-radius:10px;object-fit:cover}
+.choice-ic{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none}
+.choice-ic.wa{background:#25d366;color:#fff}
+.choice-form{color:#e3c766;font-weight:700;font-size:14px;text-align:center;padding:4px;text-decoration:none}
+.sticky-cta .consult-choices{background:#0d1f3c;border:1px solid rgba(227,199,102,.4);border-radius:16px;padding:10px;margin-bottom:8px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.sticky-toggle{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border:1px solid rgba(255,236,160,.65);cursor:pointer;font-family:inherit;background:linear-gradient(135deg,#f0d47a,#c9a227 55%,#a8841c);color:#0d1f3c;font-weight:900;font-size:17px;border-radius:16px;box-shadow:0 0 24px rgba(201,162,39,.6),0 10px 26px rgba(0,0,0,.28)}
+.send-label{font-weight:900;font-size:16px;margin:4px 0 10px;color:#0d1f3c}
+.send-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.send-btn{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;cursor:pointer;font-family:inherit;font-weight:900;font-size:15px;color:#fff;border-radius:14px;padding:12px 6px;box-shadow:0 6px 18px rgba(13,31,60,.18)}
+.send-btn img{width:38px;height:38px;border-radius:10px;object-fit:cover}
+.send-btn:active{transform:translateY(1px)}
+.send-wa{background:linear-gradient(135deg,#2ee06f,#128c4a)}
+.send-eitaa{background:linear-gradient(135deg,#ff9a3c,#e65100)}
+.send-bale{background:linear-gradient(135deg,#29b6f6,#0277bd)}
+.send-ic{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center}
 </style>
 <script type="application/ld+json">
 {
@@ -119,15 +139,15 @@
         <textarea id="fNote" placeholder="مثلاً: بچه‌م از همسن‌هاش کوتاه‌تره و شب‌ها پتو رو کنار می‌زنه…"></textarea>
       </div>
 
-      <button class="f-submit" type="submit">ارسال درخواست مشاوره</button>
-      <p class="f-note">بعد از زدن دکمه، واتساپ باز می‌شود و پیام درخواست شما آماده است؛ دکمه ارسال را در واتساپ بزنید تا درخواست‌تان به ما برسد.<br>شماره شما فقط برای تماس مشاوره استفاده می‌شود و به کسی داده نمی‌شود.</p>
+      <p class="send-label">ارسال درخواست مشاوره در:</p><div class="send-row"><button class="send-btn send-wa" type="button" data-send="wa"><span class="send-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413"/></svg></span>واتساپ</button><button class="send-btn send-eitaa" type="button" data-send="eitaa"><img src="images/eitaa-logo.jpg" alt="" width="38" height="38">ایتا</button><button class="send-btn send-bale" type="button" data-send="bale"><img src="images/bale-logo.jpg" alt="" width="38" height="38">بله</button></div>
+      <p class="f-note">واتساپ، ایتا یا بله را انتخاب کنید؛ پیام درخواست‌تان آماده می‌شود و فقط باید دکمه ارسال را بزنید تا به ما برسد. در ایتا و بله متن درخواست خودکار کپی می‌شود؛ کافی است آنجا پیستش کنید.<br>شماره شما فقط برای تماس مشاوره استفاده می‌شود و به کسی داده نمی‌شود.</p>
     </form>
 
     <div class="faq">
       <h2>سوالات متداول</h2>
       <details>
         <summary>بعد از پر کردن فرم چه اتفاقی می‌افتد؟</summary>
-        <p>درخواست شما به واتساپ ما می‌رسد و تیم فراز تراپی با شماره‌ای که نوشتید تماس می‌گیرد؛ شرایط بچه‌تان را بررسی می‌کنیم و قدم‌های بعدی را می‌گوییم.</p>
+        <p>درخواست شما از طریق واتساپ، ایتا یا بله به ما می‌رسد و تیم فراز تراپی با شماره‌ای که نوشتید تماس می‌گیرد؛ شرایط بچه‌تان را بررسی می‌کنیم و قدم‌های بعدی را می‌گوییم.</p>
       </details>
       <details>
         <summary>بچه‌ام چند ساله است؛ هنوز فرصت هست؟</summary>
@@ -137,8 +157,10 @@
 
     <div class="cta-box">
       <h2>ترجیح می‌دهید مستقیم پیام بدهید؟</h2>
-      <p>اگر فرم برایتان راحت نیست، مستقیم در واتساپ یا تلگرام پیام بدهید.</p>
+      <p>اگر فرم برایتان راحت نیست، مستقیم در واتساپ، ایتا، بله یا تلگرام پیام بدهید.</p>
       <a class="btn" href="https://wa.me/message/LVEEE3SK6LFZB1" target="_blank" rel="noopener">مشاوره در واتساپ</a>
+      <a class="btn-ghost" href="https://eitaa.com/mrgolshah" target="_blank" rel="noopener">مشاوره در ایتا</a>
+      <a class="btn-ghost" href="https://ble.ir/drgolshahh" target="_blank" rel="noopener">مشاوره در بله</a>
       <a class="btn-ghost" href="https://t.me/faraz_thraphy" target="_blank" rel="noopener">تلگرام فراز تراپی</a>
       <p class="stamp">۱۱ سال تجربه | حدود ۹٬۰۰۰ پرونده | سنین ۲ تا ۱۸ سال | روش ارگانیک: مکمل، خواب، تغذیه، ورزش</p>
     </div>
@@ -165,8 +187,7 @@
   var err=document.getElementById('fErr');
   var ok=document.getElementById('fOk');
   function showErr(msg){err.textContent=msg;err.style.display='block';ok.style.display='none';err.scrollIntoView({behavior:'smooth',block:'center'});}
-  form.addEventListener('submit',function(e){
-    e.preventDefault();
+  function buildMessage(){
     var name=document.getElementById('fName').value.trim();
     var phone=document.getElementById('fPhone').value.replace(/[\s\-]/g,'');
     var age=parseInt(document.getElementById('fAge').value,10);
@@ -174,17 +195,45 @@
     var height=document.getElementById('fHeight').value.trim();
     var weight=document.getElementById('fWeight').value.trim();
     var note=document.getElementById('fNote').value.trim();
-    if(name.length<2){showErr('لطفاً نام و نام خانوادگی را بنویسید.');return;}
-    if(!/^09\d{9}$/.test(phone)){showErr('شماره موبایل را درست بنویسید؛ باید ۱۱ رقم و با 09 شروع شود.');return;}
-    if(isNaN(age)||age<2||age>18){showErr('سن فرزند باید بین ۲ تا ۱۸ سال باشد.');return;}
-    if(!sex){showErr('لطفاً جنسیت فرزند را انتخاب کنید.');return;}
+    if(name.length<2){showErr('لطفاً نام و نام خانوادگی را بنویسید.');return null;}
+    if(!/^09\d{9}$/.test(phone)){showErr('شماره موبایل را درست بنویسید؛ باید ۱۱ رقم و با 09 شروع شود.');return null;}
+    if(isNaN(age)||age<2||age>18){showErr('سن فرزند باید بین ۲ تا ۱۸ سال باشد.');return null;}
+    if(!sex){showErr('لطفاً جنسیت فرزند را انتخاب کنید.');return null;}
     var lines=['سلام، درخواست مشاوره رشد قد کودک','نام والد: '+name,'موبایل: '+phone,'فرزند: '+sex+'، '+age+' ساله'];
     if(height){lines.push('قد فعلی: '+height+' سانتی‌متر');}
     if(weight){lines.push('وزن فعلی: '+weight+' کیلوگرم');}
     if(note){lines.push('توضیح: '+note);}
     err.style.display='none';
-    ok.style.display='block';
-    window.open('https://wa.me/989927778148?text='+encodeURIComponent(lines.join('\n')),'_blank');
+    return lines.join('\n');
+  }
+  function send(platform){
+    var msg=buildMessage();
+    if(!msg){return;}
+    if(platform==='wa'){
+      ok.textContent='درخواست شما آماده شد؛ الان واتساپ باز می‌شود — پیام آماده را بفرستید تا درخواست‌تان ثبت شود.';
+      ok.style.display='block';
+      window.open('https://wa.me/989927778148?text='+encodeURIComponent(msg),'_blank');
+    }else{
+      var url=platform==='eitaa'?'https://eitaa.com/mrgolshah':'https://ble.ir/drgolshahh';
+      var name=platform==='eitaa'?'ایتا':'بله';
+      var done=function(){
+        ok.textContent='متن درخواست‌تان کپی شد؛ الان '+name+' باز می‌شود — متن را پیست کنید و بفرستید تا درخواست‌تان ثبت شود.';
+        ok.style.display='block';
+        window.open(url,'_blank');
+      };
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(msg).then(done,function(){done();});
+      }else{
+        var ta=document.createElement('textarea');
+        ta.value=msg;document.body.appendChild(ta);ta.select();
+        try{document.execCommand('copy');}catch(e){}
+        document.body.removeChild(ta);done();
+      }
+    }
+  }
+  form.addEventListener('submit',function(e){e.preventDefault();send('wa');});
+  document.querySelectorAll('[data-send]').forEach(function(b){
+    b.addEventListener('click',function(){send(b.getAttribute('data-send'));});
   });
 })();
 </script>
@@ -213,7 +262,22 @@
 (function(){var boy=document.getElementById('gwBoy'),girl=document.getElementById('gwGirl'),bAge=document.getElementById('gwAgeBoy'),gAge=document.getElementById('gwAgeGirl'),bH=document.getElementById('gwHBoy'),gH=document.getElementById('gwHGirl');if(!boy||!girl)return;var fa=function(n){return n.toLocaleString('fa-IR')};var STAGES=[2,5,8,11,14,17];var HB=[92,100,108,115,121,127,132,137,143,148,155,162,167,174,179,181,187];var HG=[92,99,107,113,120,126,131,137,144,150,157,162,165,167,167,168,175];var bImgs=boy.querySelectorAll('img'),gImgs=girl.querySelectorAll('img');var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;function setStage(imgs,age){var i,n=STAGES.length;if(age<=STAGES[0]){for(i=0;i<n;i++)imgs[i].style.opacity=i===0?'1':'0';return;}if(age>=STAGES[n-1]){for(i=0;i<n;i++)imgs[i].style.opacity=i===n-1?'1':'0';return;}for(i=0;i<n-1;i++){if(age>=STAGES[i]&&age<=STAGES[i+1]){var t=(age-STAGES[i])/(STAGES[i+1]-STAGES[i]);for(var j=0;j<n;j++)imgs[j].style.opacity=(j===i?(1-t).toFixed(2):(j===i+1?t.toFixed(2):'0'));return;}}}function upd(p){var bs=Math.pow(p,1.3),gs=Math.pow(p,0.75);boy.style.setProperty('--gwb',bs.toFixed(3));girl.style.setProperty('--gwg',gs.toFixed(3));var ageF=2+p*16,a=Math.min(18,Math.max(2,Math.round(ageF)));setStage(bImgs,ageF);setStage(gImgs,ageF);bAge.textContent=fa(a)+' ساله';gAge.textContent=fa(a)+' ساله';bH.textContent=fa(HB[a-2])+' سانت';gH.textContent=fa(HG[a-2])+' سانت';}function read(){var h=document.documentElement,max=h.scrollHeight-h.clientHeight,p=max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;upd(p);}if(rm){upd(1);return;}var t=false;window.addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(function(){read();t=false;})}}, {passive:true});window.addEventListener('resize',read);read();})();
 </script>
 
-<div class="sticky-cta"><a href="https://wa.me/message/LVEEE3SK6LFZB1" target="_blank" rel="noopener">مشاوره رایگان در واتساپ</a></div>
+<div class="sticky-cta"><div class="consult-choices" hidden><a class="choice-btn" href="https://wa.me/message/LVEEE3SK6LFZB1" target="_blank" rel="noopener"><span class="choice-ic wa"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413"/></svg></span>مشاوره در واتساپ</a><a class="choice-btn" href="https://eitaa.com/mrgolshah" target="_blank" rel="noopener"><img src="images/eitaa-logo.jpg" alt="" width="36" height="36">مشاوره در ایتا</a><a class="choice-btn" href="https://ble.ir/drgolshahh" target="_blank" rel="noopener"><img src="images/bale-logo.jpg" alt="" width="36" height="36">مشاوره در بله</a></div><button type="button" class="sticky-toggle consult-toggle" aria-expanded="false">مشاوره رایگان — واتساپ، ایتا یا بله</button></div>
 <script data-goatcounter="https://faraztherapy.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+(function(){
+  /* consultation choices: WhatsApp / Eitaa / Bale — delegated so injected buttons work too */
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest ? e.target.closest('.consult-toggle') : null;
+    if(!btn) return;
+    var panel = btn.parentElement.querySelector('.consult-choices');
+    if(!panel) return;
+    var willOpen = panel.hasAttribute('hidden');
+    document.querySelectorAll('.consult-choices').forEach(function(p){ p.setAttribute('hidden',''); });
+    document.querySelectorAll('.consult-toggle').forEach(function(b){ b.setAttribute('aria-expanded','false'); });
+    if(willOpen){ panel.removeAttribute('hidden'); btn.setAttribute('aria-expanded','true'); }
+  });
+})();
+</script>
 </body>
 </html>
